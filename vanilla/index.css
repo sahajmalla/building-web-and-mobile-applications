@@ -52,3 +52,32 @@
     height: 100px;
     width: 100%;
 }
+
+.responsive-flex-container {
+    display: flex;
+    gap: 10px;
+    width: 100vw;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.responsive-flex-item {
+    background-color: rgb(78, 139, 214);
+    height: 100px;
+    flex: 0 0 calc(50% - 5px); 
+    max-width: calc(50% - 5px); 
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .responsive-flex-item {
+        flex: 0 0 calc(33.333% - 7px);
+        max-width: calc(33.333% - 7px);
+    }
+}
+
+@media (min-width: 1024px) {
+    .responsive-flex-item {
+        flex: 0 0 calc(25% - 8px);
+        max-width: calc(25% - 8px);
+    }
+}
