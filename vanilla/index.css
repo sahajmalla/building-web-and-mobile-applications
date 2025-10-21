@@ -1,0 +1,44 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+.m-2 {
+    margin: 2px;
+}
+.p-2 {
+    padding: 2px;
+}
+.container {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+}
+.red-box {
+    width: 300px;
+    background-color: red;
+    height: 100px;
+    flex: 1;
+    display: inline-block
+}
+.blue-box {
+    width: 300px;
+    background-color: blue;
+    height: 100px;
+    flex: 1;
+    display: inline-block
+}
+.box-text {
+    color: white;
+    display: flex;
+    justify-content: center;
+}
+.pb-2 {
+    padding-bottom: 2px;
+}
+.blue-box-300px {
+    width: 300px;
+    background-color: blue;
+    display: flex;
+    justify-content: center;
+}
