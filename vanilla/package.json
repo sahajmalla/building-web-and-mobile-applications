@@ -4,7 +4,9 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "sass": "sass main.scss css/main.css"
+    "sass": "sass main.scss css/main.css",
+    "serve": "npx http-server . -o -p 0",
+    "start": "npm run sass && npm run serve"
   },
   "author": "",
   "license": "ISC",
