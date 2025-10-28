@@ -7,20 +7,19 @@ $blue-color: #0000ff;
 $green-color: #00ff00;
 $yellow-color: #ffff00;
 
+@use "../_shared.scss" as shared;
+
 .box-pink {
     background-color: $pink-color;
-    width: 100px;
-    height: 100px;
+    @include shared.box-size(shared.$width, shared.$height);
 }
 .box-purple {
     background-color: $purple-color;
-    width: 100px;
-    height: 100px;
+    @include shared.box-size(shared.$width, shared.$height);
 }
 .box-orange {
     background-color: $orange-color;
-    width: 100px;
-    height: 100px;
+    @include shared.box-size(shared.$width, shared.$height);
 }
 .circle-red {
     background-color: $red-color;

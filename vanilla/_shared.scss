@@ -1,0 +1,7 @@
+$width: 100px;
+$height: 100px;
+
+@mixin box-size($width, $height) {
+    width: $width;
+    height: $height;
+}
