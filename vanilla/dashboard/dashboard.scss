@@ -8,12 +8,58 @@ $yellow-color: #ffff00;
 .box-red {
     background-color: $red-color;
     @include shared.box-size(shared.$width, shared.$height);
+    border-radius: 50%;
 }
 .box-blue {
     background-color: $blue-color;
     @include shared.box-size(shared.$width, shared.$height);
+    border-radius: 50%;
 }
 .box-green {
     background-color: $green-color;
     @include shared.box-size(shared.$width, shared.$height);
+    border-radius: 50%;
+}
+.box-yellow {
+    background-color: $yellow-color;
+    @include shared.box-size(shared.$width, shared.$height);
+    border-radius: 50%;
+}
+.container {
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+    height: 100%;
+}
+body{
+    margin:0;
+}
+header {
+    height:100px;
+    width:100%;
+    position: relative;
+    background-color: $green-color;
+}
+
+.header-circle {
+    width: 80px;
+    height: 80px;
+    background-color: $blue-color;
+    border-radius: 50%;
+    position: absolute; 
+    left: 20px;
+    top: 10px;
+}
+aside {
+    width:300px;
+    height:100%;
+    background-color: $red-color;
+}
+main {
+    padding-left: 10px;
+    width: calc(100% - 300px);
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }

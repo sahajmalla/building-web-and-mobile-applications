@@ -4,7 +4,7 @@
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "sass": "npx sass main.scss css/main.css",
+    "sass": "npx sass main.scss css/main.css && npx sass dashboard/dashboard.scss css/dashboard.css && npx sass home/home.scss css/home.css",
     "serve": "npx http-server . -o -p 0",
     "start": "npm run sass && npm run serve"
   },

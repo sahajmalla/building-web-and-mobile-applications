@@ -1,18 +1,18 @@
 h1 {
-  color: #24a0ed;
+  color: #1b70a4;
 }
 
 button {
   color: #fff;
-  background-color: #24a0ed;
+  background-color: #1b70a4;
   border: none;
   padding: 10px 20px;
   border-radius: 15px;
 }
 button:hover {
-  color: #24a0ed;
+  color: #1b70a4;
   background-color: white;
-  border: 1px solid #24a0ed;
+  border: 1px solid #1b70a4;
 }
 
 /*# sourceMappingURL=main.css.map */
