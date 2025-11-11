@@ -1,0 +1,76 @@
+{
+    "users": [
+        {
+            "id": 1,
+            "name": "John Doe",
+            "email": "john.doe@example.com",
+            "telephoneNumber": "123-456-7890",
+            "postalAddress": {  
+                "street": "123 Main St",
+                "city": "Anytown",
+                "state": "CA",
+                "zip": "12345"
+            }
+        },
+        {
+            "id": 2,
+            "name": "Jane Doe",
+            "email": "jane.doe@example.com",
+            "telephoneNumber": "123-456-7890",
+            "postalAddress": {
+                "street": "456 Main St",
+                "city": "Anytown",
+                "state": "CA",
+                "zip": "12345"
+            }
+        },
+        {
+            "id": 3,
+            "name": "Jim Doe",
+            "email": "jim.doe@example.com",
+            "telephoneNumber": "123-456-7890"
+        },
+        {
+            "id": 4,
+            "name": "Alice Smith",
+            "telephoneNumber": "987-654-3210",
+            "postalAddress": {
+                "street": "789 Oak Ave",
+                "city": "Springfield",
+                "state": "NY",
+                "zip": "54321"
+            }
+        },
+        {
+            "id": 5,
+            "name": "Bob Johnson",
+            "email": "bob.johnson@example.com",
+            "postalAddress": {
+                "street": "321 Elm St",
+                "city": "Riverside",
+                "state": "TX",
+                "zip": "67890"
+            }
+        },
+        {
+            "id": 6,
+            "name": "Carol Williams",
+            "email": "carol.williams@example.com",
+            "telephoneNumber": "555-123-4567"
+        },
+        {
+            "id": 7,
+            "name": "David Brown",
+            "telephoneNumber": "555-987-6543"
+        },
+        {
+            "id": 8,
+            "name": "Emma Davis",
+            "email": "emma.davis@example.com"
+        },
+        {
+            "id": 9,
+            "name": "Frank Miller"
+        }
+    ]
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Service Test</title>
+</head>
+<body>
+    <h1>User Service Test</h1>
+    <p>Testing users</p>
+    
+    <script src="../dist/address.js"></script>
+    <script src="../dist/user.js"></script>
+    <script src="../dist/userService.js"></script>
+    
+    <script>
+        window.addEventListener('DOMContentLoaded', async () => {
+        
+            
+            try {
+                const users = await getUsers();
+                console.log('Users loaded successfully:', users);
+            } catch (error) {
+                console.error('Error loading users:', error);
+            }
+        });
+    </script>
+</body>
+</html>
+
