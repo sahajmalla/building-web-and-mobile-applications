@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+    <body>
+        <h1>Users</h1>
+        <script type="module">
+            import { getUsers } from '../dist/users.js';
+            (async () => {
+                const users = await getUsers();
+                console.log(users);
+                document.body.innerHTML = `
+                    <ul>
+                        ${users.map(user => `
+                            <li>
+                                <span>Name: ${user.name}</span>
+                            </li>
+                        `).join('')}
+                    </ul>
+                `;}
+                
+            )();
+        </script>
+    </body>
+</html>

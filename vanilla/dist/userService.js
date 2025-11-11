@@ -19,12 +19,10 @@ function getUsers() {
     return __awaiter(this, void 0, void 0, function* () {
         const data = yield loadJsonFile('users.json');
         const users = data.users.map((user) => {
-            // Create Address object if postalAddress exists, otherwise null
             let address = null;
             if (user.postalAddress) {
                 address = new Address(user.postalAddress.street || '', user.postalAddress.city || '', user.postalAddress.state || '', user.postalAddress.zip || '');
             }
-            // Create User with defaults for missing fields
             return new User(user.id || 0, user.name || '', user.email || '', user.telephoneNumber || '', address);
         });
         console.log(users);
