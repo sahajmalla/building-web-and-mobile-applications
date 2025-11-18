@@ -8,9 +8,24 @@
 <body>
     <h1>Users</h1>
 
-    <label for="search">Typeahead search:</label>
-    <input type="text" id="search" placeholder="Search for a user" />
-    <pre id="users"></pre>
+    <section>
+        <label for="search">Typeahead search:</label>
+        <input type="text" id="search" placeholder="Search for a user" />
+        <pre id="users"></pre>
+    </section>
+
+    <section>
+        <label for="username">Find user by name:</label>
+        <input type="text" id="username" placeholder="Enter a name" />
+        <button id="search-button" type="button">Search</button>
+        <div id="result"></div>
+    </section>
+
+    <section>
+        <label for="autocomplete">Autocomplete search:</label>
+        <input type="text" id="autocomplete" placeholder="Type at least 3 characters" />
+        <div id="autocomplete-result"></div>
+    </section>
 
     <script type="module">
         import { getUsers, formatUsers, filterUsers } from '../dist/users.js';
@@ -37,7 +52,65 @@
             });
         }
 
+        function renderUserCards(users, container) {
+            if (!users.length) {
+                container.textContent = 'No matching users found.';
+                return;
+            }
+
+            const cards = users.map((user) => {
+                const name = `${user.firstName} ${user.lastName}`.trim() || 'n/a';
+                const phone = user.phoneNumber || 'n/a';
+                const email = user.eMail || 'n/a';
+                const address = user.address
+                    ? `${user.address.street} ${user.address.houseNumber}, ${user.address.postCode} ${user.address.city}`.trim()
+                    : 'Address not available';
+
+                return `
+                    <article class="result-card">
+                        <h2>${name}</h2>
+                        <p>Phone: ${phone}</p>
+                        <p>Email: ${email}</p>
+                        <p>Address: ${address}</p>
+                    </article>
+                `;
+            });
+
+            container.innerHTML = cards.join('');
+        }
+
+        function setupUserSearch() {
+            const usernameInput = document.getElementById('username');
+            const searchButton = document.getElementById('search-button');
+            const resultContainer = document.getElementById('result');
+
+            searchButton.addEventListener('click', () => {
+                const term = usernameInput.value;
+                const matches = filterUsers(allUsers, term);
+                renderUserCards(matches, resultContainer);
+            });
+        }
+
+        function setupAutocomplete() {
+            const autocompleteInput = document.getElementById('autocomplete');
+            const autocompleteResult = document.getElementById('autocomplete-result');
+
+            autocompleteInput.addEventListener('input', () => {
+                const term = autocompleteInput.value.trim();
+
+                if (term.length < 3) {
+                    autocompleteResult.textContent = 'Type at least 3 characters to search.';
+                    return;
+                }
+
+                const matches = filterUsers(allUsers, term);
+                renderUserCards(matches, autocompleteResult);
+            });
+        }
+
         setupTypeahead();
+        setupUserSearch();
+        setupAutocomplete();
         init();
     </script>
 </body>
