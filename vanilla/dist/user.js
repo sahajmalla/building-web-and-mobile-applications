@@ -1,23 +1,24 @@
 "use strict";
 class User {
-    constructor(id, name = '', email = '', telephoneNumber = '', address = null) {
+    constructor(id, firstName = '', lastName = '', phoneNumber = '', eMail = '', address = null) {
         this.id = id;
-        this.name = name;
-        this.email = email;
-        this.telephoneNumber = telephoneNumber;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.phoneNumber = phoneNumber;
+        this.eMail = eMail;
         this.address = address;
     }
-    getName() {
-        return this.name;
+    getFullName() {
+        return `${this.firstName} ${this.lastName}`.trim();
+    }
+    getPhoneNumber() {
+        return this.phoneNumber;
     }
     getEmail() {
-        return this.email;
+        return this.eMail;
     }
-    getPostalAddress() {
+    getAddress() {
         var _a;
         return (_a = this.address) !== null && _a !== void 0 ? _a : null;
-    }
-    getTelephoneNumber() {
-        return this.telephoneNumber;
     }
 }

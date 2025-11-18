@@ -1,31 +1,35 @@
 interface User {
     id: number;
-    name: string;
-    email: string;
-    telephoneNumber: string;
+    firstName: string;
+    lastName: string;
+    phoneNumber: string;
+    eMail: string;
     address: Address | null;
-    
 }
 
 class User implements User {
-    constructor(public id: number, 
-        public name: string = '', 
-        public email: string = '', 
-        public telephoneNumber: string = '',
-        public address: Address | null = null) {
-        
+    constructor(
+        public id: number,
+        public firstName: string = '',
+        public lastName: string = '',
+        public phoneNumber: string = '',
+        public eMail: string = '',
+        public address: Address | null = null
+    ) {}
+
+    getFullName(): string {
+        return `${this.firstName} ${this.lastName}`.trim();
     }
-    getName(): string {
-        return this.name;
+
+    getPhoneNumber(): string {
+        return this.phoneNumber;
     }
+
     getEmail(): string {
-        return this.email;
+        return this.eMail;
     }
-    getPostalAddress(): Address | null {
+
+    getAddress(): Address | null {
         return this.address ?? null;
     }
-    getTelephoneNumber(): string {
-        return this.telephoneNumber;
-    }
 }
-

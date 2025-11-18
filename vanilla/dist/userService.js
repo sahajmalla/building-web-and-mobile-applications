@@ -21,9 +21,9 @@ function getUsers() {
         const users = data.users.map((user) => {
             let address = null;
             if (user.address) {
-                address = new Address(user.address.street || '', user.address.city || '', user.address.state || '', user.address.zip || '');
+                address = new Address(user.address.street || '', user.address.houseNumber || '', user.address.postCode || '', user.address.city || '');
             }
-            return new User(user.id || 0, user.name || '', user.email || '', user.telephoneNumber || '', address);
+            return new User(user.id || 0, user.firstName || '', user.lastName || '', user.phoneNumber || '', user.eMail || '', address);
         });
         console.log(users);
         return users;

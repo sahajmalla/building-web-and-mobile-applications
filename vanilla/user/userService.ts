@@ -11,17 +11,18 @@ async function getUsers(): Promise<User[]> {
         if (user.address) {
             address = new Address(
                 user.address.street || '',
-                user.address.city || '',
-                user.address.state || '',
-                user.address.zip || ''
+                user.address.houseNumber || '',
+                user.address.postCode || '',
+                user.address.city || ''
             );
         }
         
         return new User(
             user.id || 0,
-            user.name || '',
-            user.email || '',
-            user.telephoneNumber || '',
+            user.firstName || '',
+            user.lastName || '',
+            user.phoneNumber || '',
+            user.eMail || '',
             address
         );
     });

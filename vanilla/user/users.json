@@ -2,75 +2,84 @@
     "users": [
         {
             "id": 1,
-            "name": "John Doe",
-            "email": "john.doe@example.com",
-            "telephoneNumber": "123-456-7890",
-            "address": {  
-                "street": "123 Main St",
-                "city": "Anytown",
-                "state": "CA",
-                "zip": "12345"
+            "firstName": "John",
+            "lastName": "Doe",
+            "phoneNumber": "123-456-7890",
+            "eMail": "john.doe@example.com",
+            "address": {
+                "street": "Main St",
+                "houseNumber": "123",
+                "postCode": "12345",
+                "city": "Anytown"
             }
         },
         {
             "id": 2,
-            "name": "Jane Doe",
-            "email": "jane.doe@example.com",
-            "telephoneNumber": "123-456-7890",
+            "firstName": "Jane",
+            "lastName": "Doe",
+            "phoneNumber": "123-456-7890",
+            "eMail": "jane.doe@example.com",
             "address": {
-                "street": "456 Main St",
-                "city": "Anytown",
-                "state": "CA",
-                "zip": "12345"
+                "street": "Main St",
+                "houseNumber": "456",
+                "postCode": "12345",
+                "city": "Anytown"
             }
         },
         {
             "id": 3,
-            "name": "Jim Doe",
-            "email": "jim.doe@example.com",
-            "telephoneNumber": "123-456-7890"
+            "firstName": "Jim",
+            "lastName": "Doe",
+            "phoneNumber": "123-456-7890",
+            "eMail": "jim.doe@example.com"
         },
         {
             "id": 4,
-            "name": "Alice Smith",
-            "telephoneNumber": "987-654-3210",
+            "firstName": "Alice",
+            "lastName": "Smith",
+            "phoneNumber": "987-654-3210",
             "address": {
-                "street": "789 Oak Ave",
-                "city": "Springfield",
-                "state": "NY",
-                "zip": "54321"
+                "street": "Oak Ave",
+                "houseNumber": "789",
+                "postCode": "54321",
+                "city": "Springfield"
             }
         },
         {
             "id": 5,
-            "name": "Bob Johnson",
-            "email": "bob.johnson@example.com",
+            "firstName": "Bob",
+            "lastName": "Johnson",
+            "eMail": "bob.johnson@example.com",
             "address": {
-                "street": "321 Elm St",
-                "city": "Riverside",
-                "state": "TX",
-                "zip": "67890"
+                "street": "Elm St",
+                "houseNumber": "321",
+                "postCode": "67890",
+                "city": "Riverside"
             }
         },
         {
             "id": 6,
-            "name": "Carol Williams",
-            "email": "carol.williams@example.com",
-            "telephoneNumber": "555-123-4567"
+            "firstName": "Carol",
+            "lastName": "Williams",
+            "phoneNumber": "555-123-4567",
+            "eMail": "carol.williams@example.com"
         },
         {
             "id": 7,
-            "name": "David Brown",
-            "telephoneNumber": "555-987-6543"
+            "firstName": "David",
+            "lastName": "Brown",
+            "phoneNumber": "555-987-6543"
         },
         {
             "id": 8,
-            "name": "Emma Davis",
-            "email": "emma.davis@example.com"
+            "firstName": "Emma",
+            "lastName": "Davis",
+            "eMail": "emma.davis@example.com"
         },
         {
             "id": 9,
-            "name": "Frank Miller"
+            "firstName": "Frank",
+            "lastName": "Miller"
         }
     ]
 }

@@ -1,28 +1,31 @@
 interface Address {
     street: string;
+    houseNumber: string;
+    postCode: string;
     city: string;
-    state: string;
-    zip: string;
 }
 
 class Address implements Address {
-    constructor(public street: string = '', 
-        public city: string = '', 
-        public state: string = '', 
-        public zip: string = '') {
-        
-    }
+    constructor(
+        public street: string = '',
+        public houseNumber: string = '',
+        public postCode: string = '',
+        public city: string = ''
+    ) {}
+
     getStreet(): string {
         return this.street;
     }
+
+    getHouseNumber(): string {
+        return this.houseNumber;
+    }
+
+    getPostCode(): string {
+        return this.postCode;
+    }
+
     getCity(): string {
         return this.city;
     }
-    getState(): string {
-        return this.state;
-    }
-    getZip(): string {
-        return this.zip;
-    }
-   
 }
