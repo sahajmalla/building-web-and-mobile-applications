@@ -5,7 +5,7 @@
             "name": "John Doe",
             "email": "john.doe@example.com",
             "telephoneNumber": "123-456-7890",
-            "postalAddress": {  
+            "address": {  
                 "street": "123 Main St",
                 "city": "Anytown",
                 "state": "CA",
@@ -17,7 +17,7 @@
             "name": "Jane Doe",
             "email": "jane.doe@example.com",
             "telephoneNumber": "123-456-7890",
-            "postalAddress": {
+            "address": {
                 "street": "456 Main St",
                 "city": "Anytown",
                 "state": "CA",
@@ -34,7 +34,7 @@
             "id": 4,
             "name": "Alice Smith",
             "telephoneNumber": "987-654-3210",
-            "postalAddress": {
+            "address": {
                 "street": "789 Oak Ave",
                 "city": "Springfield",
                 "state": "NY",
@@ -45,7 +45,7 @@
             "id": 5,
             "name": "Bob Johnson",
             "email": "bob.johnson@example.com",
-            "postalAddress": {
+            "address": {
                 "street": "321 Elm St",
                 "city": "Riverside",
                 "state": "TX",

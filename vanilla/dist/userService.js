@@ -20,8 +20,8 @@ function getUsers() {
         const data = yield loadJsonFile('users.json');
         const users = data.users.map((user) => {
             let address = null;
-            if (user.postalAddress) {
-                address = new Address(user.postalAddress.street || '', user.postalAddress.city || '', user.postalAddress.state || '', user.postalAddress.zip || '');
+            if (user.address) {
+                address = new Address(user.address.street || '', user.address.city || '', user.address.state || '', user.address.zip || '');
             }
             return new User(user.id || 0, user.name || '', user.email || '', user.telephoneNumber || '', address);
         });

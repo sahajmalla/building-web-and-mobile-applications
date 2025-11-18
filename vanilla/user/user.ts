@@ -3,7 +3,7 @@ interface User {
     name: string;
     email: string;
     telephoneNumber: string;
-    postalAddress: Address | null;
+    address: Address | null;
     
 }
 
@@ -12,7 +12,7 @@ class User implements User {
         public name: string = '', 
         public email: string = '', 
         public telephoneNumber: string = '',
-        public postalAddress: Address | null = null) {
+        public address: Address | null = null) {
         
     }
     getName(): string {
@@ -22,7 +22,7 @@ class User implements User {
         return this.email;
     }
     getPostalAddress(): Address | null {
-        return this.postalAddress ?? null;
+        return this.address ?? null;
     }
     getTelephoneNumber(): string {
         return this.telephoneNumber;
