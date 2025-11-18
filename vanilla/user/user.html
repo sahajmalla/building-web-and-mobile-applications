@@ -1,23 +1,44 @@
 <!DOCTYPE html>
-<html>
-    <body>
-        <h1>Users</h1>
-        <script type="module">
-            import { getUsers } from '../dist/users.js';
-            (async () => {
-                const users = await getUsers();
-                console.log(users);
-                document.body.innerHTML = `
-                    <ul>
-                        ${users.map(user => `
-                            <li>
-                                <span>Name: ${user.name}</span>
-                            </li>
-                        `).join('')}
-                    </ul>
-                `;}
-                
-            )();
-        </script>
-    </body>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Users</title>
+</head>
+<body>
+    <h1>Users</h1>
+
+    <label for="search">Typeahead search:</label>
+    <input type="text" id="search" placeholder="Search for a user" />
+    <pre id="users"></pre>
+
+    <script type="module">
+        import { getUsers, formatUsers, filterUsers } from '../dist/users.js';
+
+        let allUsers = [];
+
+        async function init() {
+            allUsers = await getUsers();
+            console.log('Fetched users', allUsers);
+            render(formatUsers(allUsers));
+        }
+
+        function render(lines) {
+            const container = document.getElementById('users');
+            container.textContent = lines.join('\n');
+        }
+
+        function setupTypeahead() {
+            const searchInput = document.getElementById('search');
+
+            searchInput.addEventListener('input', () => {
+                const filtered = filterUsers(allUsers, searchInput.value);
+                render(formatUsers(filtered));
+            });
+        }
+
+        setupTypeahead();
+        init();
+    </script>
+</body>
 </html>
