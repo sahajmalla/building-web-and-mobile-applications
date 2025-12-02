@@ -2,11 +2,10 @@ import { Component } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { UserService } from '../user-service';
 import { User } from '../user.interface';
-import { JsonPipe } from '@angular/common';
 
 @Component({
   selector: 'app-users-component',
-  imports: [ JsonPipe ],
+  imports: [ ],
   templateUrl: './users-component.html',
   styleUrl: './users-component.scss',
 })
