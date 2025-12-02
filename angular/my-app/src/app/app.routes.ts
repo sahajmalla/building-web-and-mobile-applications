@@ -6,5 +6,5 @@ import { UserComponent } from './user-component/user-component';
 export const routes: Routes = [
     {path:'dashboard', component: DashboardComponent},
     {path:'users', component: UsersComponent},
-    {path:'user', component: UserComponent},
+    {path:'user/:userId', component: UserComponent},
 ];
