@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { UserService } from '../user-service';
+import { User } from '../user.interface';
 
 @Component({
   selector: 'app-user-component',
@@ -9,12 +11,19 @@ import { ActivatedRoute } from '@angular/router';
 })
 export class UserComponent implements OnInit {
   userId: string | null = null;
+  user: User | null = null;
 
-  constructor(private route: ActivatedRoute) {}
+  constructor(private route: ActivatedRoute,
+    private userService: UserService
+  ) {}
 
   ngOnInit(): void {
     this.route.paramMap.subscribe(params => {
       this.userId = params.get('userId');
+      if (this.userId) {
+        const userId = parseInt(this.userId);
+        this.user = this.userService.getUser(userId);
+      }
     });
   }
 }

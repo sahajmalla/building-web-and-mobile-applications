@@ -1,0 +1,61 @@
+.user-detail {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  h2 {
+    color: #333;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #007bff;
+    padding-bottom: 0.5rem;
+  }
+
+  .user-info {
+    h3 {
+      color: #007bff;
+      margin-bottom: 1rem;
+    }
+
+    p {
+      margin: 0.75rem 0;
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .address {
+      margin-top: 1.5rem;
+      padding: 1rem;
+      background: #f8f9fa;
+      border-radius: 4px;
+      border-left: 4px solid #007bff;
+
+      h4 {
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+
+      p {
+        margin: 0.25rem 0;
+      }
+    }
+  }
+}
+
+.user-not-found {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  p {
+    color: #dc3545;
+    font-size: 1.1rem;
+    margin: 0;
+  }
+}

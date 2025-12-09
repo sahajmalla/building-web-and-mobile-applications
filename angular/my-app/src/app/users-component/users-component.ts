@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { OnInit } from '@angular/core';
 import { UserService } from '../user-service';
 import { User } from '../user.interface';
+import { RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-users-component',
-  imports: [ ],
+  imports: [RouterLink],
   templateUrl: './users-component.html',
   styleUrl: './users-component.scss',
 })
@@ -13,9 +14,15 @@ export class UsersComponent implements OnInit {
   constructor(private userService: UserService) {}
 
   users: User[] = [];
+  isLoading: boolean = false;
 
   ngOnInit(): void {
-    this.users = this.userService.getUsers();
+    this.isLoading = true;
+    this.userService.fetchUsers().subscribe((data) => {
+      console.log('Received data:', data);
+      this.users = data;
+      this.isLoading = false;
+    });
   }
 
   getUsers(): User[] {

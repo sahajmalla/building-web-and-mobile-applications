@@ -1,1 +1,23 @@
-<p>User ID: {{ userId }}</p>
+@if (user) {
+    <div class="user-detail">
+      <h2>User Details</h2>
+      <div class="user-info">
+        <h3>{{ user.firstName }} {{ user.lastName }}</h3>
+        <p><strong>ID:</strong> {{ user.id }}</p>
+        <p><strong>Email:</strong> {{ user.eMail }}</p>
+        <p><strong>Phone:</strong> {{ user.phoneNumber }}</p>
+        
+        @if (user.address) {
+          <div class="address">
+            <h4>Address</h4>
+            <p>{{ user.address.street }} {{ user.address.houseNumber }}</p>
+            <p>{{ user.address.postCode }} {{ user.address.city }}</p>
+          </div>
+        }
+      </div>
+    </div>
+  } @else {
+    <div class="user-not-found">
+      <p>User not found</p>
+    </div>
+  }

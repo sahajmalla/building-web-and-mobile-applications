@@ -1,23 +1,33 @@
 <p>users-component works!</p>
 
-<table>
-  <thead>
-    <tr>
-      <th>Name</th>
-      <th>Details</th>
-    </tr>
-  </thead>
-  <tbody>
-    @for (user of users; track user.id) {
+@if (isLoading) {
+  <div class="spinner-wrapper">
+    <div class="spinner" role="status" aria-label="Loading users"></div>
+    <p>Waiting for backend response…</p>
+  </div>
+} @else {
+  <table>
+    <thead>
       <tr>
-        <td>{{ user.firstName }} {{ user.lastName }}</td>
-        <td>
-          <button>Show Details</button>
-        </td>
+        <th>Name</th>
+        <th>Actions</th>
       </tr>
-    } @empty {
-      <tr>
-        <td colspan="2">No users found</td>
-    </tr>
-  }
-</table>
+    </thead>
+    <tbody>
+      @for (user of users; track user.id) {
+        <tr>
+          <td>{{ user.firstName }} {{ user.lastName }}</td>
+          <td>
+            <a [routerLink]="['/user', user.id]">Show Details</a>
+            <a [routerLink]="['/user', user.id, 'edit']">Edit</a>
+            <button type="button">Delete</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="2">No users found</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+}
