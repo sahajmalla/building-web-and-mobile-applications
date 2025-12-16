@@ -1,1 +1,19 @@
-<p>dashboard-component works!</p>
+<div class="dashboard-container">
+  <h1>Dashboard</h1>
+  
+  <div class="toggle-section">
+    <mat-slide-toggle 
+      [checked]="isEnabled"
+      (change)="onToggleChange($event.checked)"
+      color="primary">
+      Enable Feature
+    </mat-slide-toggle>
+    
+    <p *ngIf="isEnabled" class="status-message">
+      Feature is currently enabled
+    </p>
+    <p *ngIf="!isEnabled" class="status-message">
+      Feature is currently disabled
+    </p>
+  </div>
+</div>
