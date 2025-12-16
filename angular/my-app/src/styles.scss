@@ -1,14 +1,14 @@
 @use '@angular/material' as mat;
+@use 'theme-colors' as custom-theme;
 
 html {
-  @include mat.theme((
+  $custom-theme: mat.define-theme((
     color: (
-      primary: mat.$azure-palette,
-      tertiary: mat.$blue-palette,
-    ),
-    typography: Roboto,
-    density: 0,
+      primary: custom-theme.$primary-palette,
+      tertiary: custom-theme.$tertiary-palette,
+    )
   ));
+  @include mat.all-component-themes($custom-theme);
 }
 
 body {
