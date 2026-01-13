@@ -20,4 +20,13 @@ describe('LoginFormComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+  
+  it('should have an invalid form initially', () => {
+    expect(component.loginForm.valid).toBeFalse();
+  });
+  
+  it('should initialize email and password as empty strings', () => {
+    expect(component.loginForm.get('email')?.value).toBe('');
+    expect(component.loginForm.get('password')?.value).toBe('');
+  });
 });
