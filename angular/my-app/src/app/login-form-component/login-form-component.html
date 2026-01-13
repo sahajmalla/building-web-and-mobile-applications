@@ -1,0 +1,17 @@
+<div class="login-form">
+  <h2>Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+    <label for="email">Email</label>
+    <input id="email" type="email" formControlName="email" />
+  
+    <label for="password">Password</label>
+    <input id="password" type="password" formControlName="password" />
+  
+    <label>
+      <input type="checkbox" formControlName="rememberMe" />
+      Remember me
+    </label>
+  
+    <button type="submit" [disabled]="loginForm.invalid">Login</button>
+  </form>
+</div>
