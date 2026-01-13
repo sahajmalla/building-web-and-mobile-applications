@@ -18,10 +18,16 @@ export class UsersComponent implements OnInit {
 
   ngOnInit(): void {
     this.isLoading = true;
-    this.userService.fetchUsers().subscribe((data) => {
-      console.log('Received data:', data);
-      this.users = data;
-      this.isLoading = false;
+    this.userService.fetchUsers().subscribe({
+      next: (data) => {
+        console.log('Received data:', data);
+        this.users = data;
+        this.isLoading = false;
+      },
+      error: (error) => {
+        console.error('Error fetching users:', error);
+        this.isLoading = false;
+      }
     });
   }
 
