@@ -1,25 +1,27 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatInputModule } from '@angular/material/input';
-import { MatButtonModule } from '@angular/material/button';
-import { MatCheckboxModule } from '@angular/material/checkbox';
+import { AppStateService } from '../app-state.service';
+
 @Component({
   selector: 'app-login-form-component',
-  imports: [CommonModule, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatButtonModule, MatCheckboxModule],
+  standalone: false,
   templateUrl: './login-form-component.html',
   styleUrl: './login-form-component.scss',
 })
 export class LoginFormComponent {
   loginForm: FormGroup;
 
-  constructor(private formBuilder: FormBuilder, private router: Router) {
+  constructor(
+    private formBuilder: FormBuilder,
+    private router: Router,
+    private appStateService: AppStateService
+  ) {
+    // Initialize rememberMe form field from AppStateService signal value
     this.loginForm = this.formBuilder.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required]],
-      rememberMe: [false]
+      rememberMe: [this.appStateService.rememberMe()]
     });
   }
 
@@ -28,10 +30,15 @@ export class LoginFormComponent {
       return;
     }
     
+    const email = this.loginForm.get('email')?.value as string;
     const rememberMe = this.loginForm.get('rememberMe')?.value as boolean;
-    localStorage.setItem('rememberMe', JSON.stringify(rememberMe));
+    
+    // Update the rememberMe signal in AppStateService (localStorage sync happens via effect)
+    this.appStateService.rememberMe.set(rememberMe);
+    
+    // Update the shared AppStateService
+    this.appStateService.login(email);
     
     this.router.navigate(['/dashboard']);
   }
-
 }

@@ -29,3 +29,32 @@ a {
     background-color: rgba(31, 59, 115, 0.08);
   }
 }
+
+.spacer {
+  flex: 1;
+}
+
+.user-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  .logged-in-user {
+    color: #1f3b73;
+    font-weight: 500;
+  }
+
+  button {
+    background-color: #1f3b73;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+
+    &:hover {
+      background-color: #162c57;
+    }
+  }
+}

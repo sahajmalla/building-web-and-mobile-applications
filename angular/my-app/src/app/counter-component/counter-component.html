@@ -1,0 +1,13 @@
+<div class="counter-container">
+  <h2>Counter Component</h2>
+  
+  <div class="counter-display">
+    <p>Count: <strong>{{ count() }}</strong></p>
+    <p>Is Even: <strong>{{ isEven() }}</strong></p>
+  </div>
+
+  <div class="counter-buttons">
+    <button (click)="decrease()">- Decrease</button>
+    <button (click)="increase()">+ Increase</button>
+  </div>
+</div>
